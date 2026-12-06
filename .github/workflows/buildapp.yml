@@ -9,13 +9,23 @@ on:
     workflow_dispatch:
         inputs:
             decrypted_instagram_url:
-                description: "The direct URL to the decrypted Instagram IPA"
+                description: "The direct URL to the decrypted Instagram IPA (leave empty when the file is in a draft release)"
                 default: ""
-                required: true
+                required: false
                 type: string
+            # Added in this copy: take the app file from a draft release of this repository
+            # instead of a link. A draft is seen only by people who can push here, and no
+            # link shows in the public build record.
+            input_release_tag:
+                description: "Tag of a draft release in this repository that holds the decrypted Instagram IPA"
+                default: ""
+                required: false
+                type: string
+            # Changed in this copy: off unless ticked. An artifact of a public repository can
+            # be downloaded by anybody who is signed in to GitHub.
             upload_artifact:
-                description: "Upload Artifact"
-                default: true
+                description: "Upload Artifact (public in a public repository)"
+                default: false
                 required: false
                 type: boolean
   
@@ -90,13 +100,35 @@ jobs:
                 cd main
 
                 mkdir -p packages
-                wget "$Instagram_URL" --no-verbose -O packages/com.burbn.instagram.ipa
+
+                if [ -n "$INPUT_TAG" ]; then
+                  # From a draft release of this repository
+                  ASSET_ID=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq "[.[] | select(.draft and .tag_name == \"$INPUT_TAG\") | .assets[] | select(.name | endswith(\".ipa\")) | .id][0]")
+
+                  if [ -z "$ASSET_ID" ] || [ "$ASSET_ID" = "null" ]; then
+                    echo "::error::No .ipa file found in a draft release with the tag $INPUT_TAG"
+                    exit 1
+                  fi
+
+                  curl --fail --silent --show-error --location \
+                    -H "Authorization: Bearer $GH_TOKEN" \
+                    -H "Accept: application/octet-stream" \
+                    "https://api.github.com/repos/$GITHUB_REPOSITORY/releases/assets/$ASSET_ID" \
+                    -o packages/com.burbn.instagram.ipa
+                elif [ -n "$Instagram_URL" ]; then
+                  wget "$Instagram_URL" --no-verbose -O packages/com.burbn.instagram.ipa
+                else
+                  echo "::error::Give either a direct URL or the tag of a draft release that holds the IPA"
+                  exit 1
+                fi
 
                 ls -la packages
-                
+
               env:
                 THEOS: ${{ github.workspace }}/theos
                 Instagram_URL: ${{ inputs.decrypted_instagram_url }}
+                INPUT_TAG: ${{ inputs.input_release_tag }}
+                GH_TOKEN: ${{ github.token }}
 
             - name: Get SCInsta Version
               id: scinsta_version
