@@ -76,6 +76,7 @@ A feature-rich tweak for Instagram on iOS!\
 - Disable screenshot detection
 - Disable story seen receipt
 - Disable instants creation
+- Stop story auto-advance (added in this copy, December 2026: a story stays until you tap or swipe)
 
 ### Navigation
 - Modify tab bar icon order

@@ -1,5 +1,8 @@
 #import "TweakSettings.h"
 
+// From Features/StoriesAndMessages/StoryAutoAdvance.x
+NSString *SCIStoryAutoAdvanceStatus(void);
+
 @implementation SCITweakSettings
 
 // MARK: - Sections
@@ -143,6 +146,13 @@
                                                 [SCISetting switchCellWithTitle:@"Disable story seen receipt" subtitle:@"Hides the notification for others when you view their story" defaultsKey:@"no_seen_receipt"],
                                                 [SCISetting switchCellWithTitle:@"Disable instants creation" subtitle:@"Hides the functionality to create/send instants" defaultsKey:@"disable_instants_creation" requiresRestart:YES]
                                             ]
+                                        },
+                                        @{
+                                            @"header": @"Stories",
+                                            @"rows": @[
+                                                [SCISetting switchCellWithTitle:@"Stop story auto-advance" subtitle:@"A story stays on screen until you tap or swipe, instead of moving on to the next one by itself" defaultsKey:@"story_no_auto_advance"]
+                                            ],
+                                            @"footer": SCIStoryAutoAdvanceStatus()
                                         }]
                 ],
                 [SCISetting navigationCellWithTitle:@"Navigation"
