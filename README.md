@@ -39,6 +39,7 @@ A feature-rich tweak for Instagram on iOS!\
   - No suggested chats
   - Hide trending searches
   - Hide explore posts grid
+- Open the tweak settings by holding three fingers on the screen (added in this copy, December 2026: works where the long press on the profile button no longer does)
 
 ### Feed
 - Hide stories tray
@@ -76,7 +77,7 @@ A feature-rich tweak for Instagram on iOS!\
 - Disable screenshot detection
 - Disable story seen receipt
 - Disable instants creation
-- Stop story auto-advance (added in this copy, December 2026: a story stays until you tap or swipe)
+- Stop story auto-advance (added in this copy, December 2026: a story stays until you tap or swipe; written against Instagram 457.1 and older, not yet run on a phone)
 
 ### Navigation
 - Modify tab bar icon order

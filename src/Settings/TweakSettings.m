@@ -241,7 +241,8 @@ NSString *SCIStoryAutoAdvanceStatus(void);
                                                                                icon:nil
                                                                              action:^(void) { [[NSUserDefaults standardUserDefaults] removeObjectForKey:@"SCInstaFirstRun"]; [SCIUtils showRestartConfirmation];}
                                                 ],
-                                            ]
+                                            ],
+                                            @"footer": @"In this copy of SCInsta, holding three fingers on the screen for a second and a half also opens these settings, in every Instagram version."
                                         },
                                         @{
                                             @"header": @"Instagram",
